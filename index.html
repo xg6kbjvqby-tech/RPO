@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPO – Syndicat Indépendant • Élections 2029</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #006600 50%, #cc0000 50%);
+      color: #fff;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    a { color: #ffcc00; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.7);
+      padding: 12px;
+      text-align: center;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+    nav a { margin: 0 15px; font-weight: bold; font-size: 1rem; }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      padding-top: 40px;
+    }
+    header h1 {
+      font-size: 3.5rem;
+      margin: 10px 0;
+      color: #f4f4f4;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    header h2 { font-size: 1.5rem; color: #ffcc00; margin-top: 5px; }
+    .logo {
+      height: 90px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+    }
+
+    section {
+      background: rgba(0,0,0,0.6);
+      margin: 30px auto;
+      padding: 25px;
+      width: 90%;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    section h3 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: #ffcc00;
+      text-shadow: 0 0 5px rgba(0,0,0,0.7);
+    }
+
+    .intro p {
+      background: rgba(255,255,255,0.10);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .programme ul { list-style: none; padding: 0; }
+    .programme li {
+      padding: 12px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+    .programme li:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-3px);
+    }
+
+    .engagements p {
+      padding: 12px;
+      background: rgba(255,255,255,0.10);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .faq-item {
+      background: rgba(255,255,255,0.12);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .faq-item h4 { margin: 0; font-size: 1.2rem; color: #ffcc00; position: relative; }
+    .faq-item h4::after {
+      content: '\25BC';
+      position: absolute;
+      right: 0;
+      transition: 0.3s;
+    }
+    .faq-item.active h4::after { transform: rotate(180deg); }
+    .faq-item p {
+      max-height: 0;
+      overflow: hidden;
+      margin-top: 10px;
+      font-size: 1.1rem;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.active p { max-height: 300px; }
+
+    .candidats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.12);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+    .card img {
+      width: 100%;
+      height: auto;         /* hauteur automatique */
+      max-height: 300px;    /* limite la hauteur pour uniformité */
+      object-fit: contain;   /* image complète visible */
+      border-radius: 8px;
+      background: #000;
+      padding: 5px;
+    }
+    @media (max-width: 600px) {
+      .card img { max-height: 200px; }
+    }
+    .card h4 { margin-top: 10px; color: #ffcc00; font-size: 1.3rem; }
+    .card p { margin-top: 10px; font-size: 1rem; text-align: left; }
+    .card p strong {
+      color: #ffcc00;
+      background: rgba(255,204,0,0.15);
+      padding: 5px 8px;
+      border-radius: 5px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.5rem; }
+      nav a { display: block; margin: 8px 0; }
+      section { padding: 15px; }
+      .programme li, .engagements p, .faq-item { font-size: 1rem; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#intro">Qui sommes-nous</a>
+    <a href="#programme">Programme</a>
+    <a href="#engagements">Engagements</a>
+    <a href="#priorites">Priorités</a>
+    <a href="#faq">FAQ</a>
+    <a href="#candidats">Candidats</a>
+  </nav>
+
+  <header>
+    <img src="logoRPO.png" alt="Logo RPO" class="logo">
+    <h2>ÉLECTIONS SYNDICALES – LCH Luxembourg Cargo Handling<br>RPO<br>Représentant du Parti Ouvrier – 2029</h2>
+    <p style="font-size:1.4rem; margin-top:10px; color:#ffcc00;">
+      Votre voix, notre priorité.
+    </p>
+  </header>
+
+  <section id="intro" class="intro">
+    <h3>Qui sommes-nous ?</h3>
+    <p><strong>RPO est un tout nouveau groupe syndical indépendant</strong>, créé par des employés de terrain qui souhaitent une représentation moderne, transparente et réellement tournée vers les réalités du cargo.</p>
+    <p>Indépendants de toute structure ou parti, nous défendons <strong>une seule priorité : les salariés</strong>. Nos décisions sont expliquées, assumées et cohérentes avec vos besoins.</p>
+    <p><strong>Nos valeurs :</strong> Transparence • Sécurité • Courage • Proximité • Respect</p>
+  </section>
+
+  <section id="programme" class="programme">
+    <h3>Programme</h3>
+    <ul>
+      <li><strong>✔ Construire l'identité propre de LCH</strong><br>Créer une charte interne, harmoniser les équipes et affirmer une culture d’entreprise claire après l’ère Luxair.</li>
+      <li><strong>✔ Conditions de travail mesurables</strong><br>Suivi des charges, optimisation des équipes, amélioration des postes et analyse trimestrielle.</li>
+      <li><strong>✔ Sécurité renforcée</strong><br>Comité sécurité indépendant, formation continue, audits réguliers et signalements anonymes.</li>
+      <li><strong>✔ Représentation accessible et moderne</strong><br>Canal de communication direct, réunions régulières sur le terrain, transparence totale.</li>
+      <li><strong>✔ Grille salariale juste et lisible</strong><br>Transparence, valorisation des compétences et indexation équitable.</li>
+      <li><strong>✔ Vision long terme</strong><br>Stabilisation des équipes, montée en compétence, cohérence entre services.</li>
+    </ul>
+  </section>
+
+  <section id="priorites" class="programme">
+    <h3>Nos priorités 2029</h3>
+    <ul>
+      <li><strong>✔ Améliorer le dialogue social</strong><br>Créer un canal direct avec les employés, accessible 24/7.</li>
+      <li><strong>✔ Sécurité renforcée</strong><br>Audit sécurité indépendant et suivi mensuel.</li>
+      <li><strong>✔ Transparence totale</strong><br>Chaque décision expliquée et publiée clairement.</li>
+    </ul>
+  </section>
+
+  <section id="engagements" class="engagements">
+    <h3>Nos engagements</h3>
+    <p><strong>Indépendance totale</strong><br>Pas d’influence politique, pas de compromis. Les décisions servent uniquement les employés.</p>
+    <p><strong>Transparence claire</strong><br>Chaque action est annoncée, expliquée et suivie d’un compte-rendu public.</p>
+    <p><strong>Présence sur le terrain</strong><br>Visites d’équipes, permanences régulières et disponibilité réelle.</p>
+    <p><strong>Écoute et respect</strong><br>Canaux anonymes, retours rapides et implication des salariés dans les décisions.</p>
+  </section>
+
+  <section id="faq" class="faq">
+    <h3>FAQ</h3>
+    <div class="faq-item">
+      <h4>Pourquoi voter RPO ?</h4>
+      <p>RPO représente une alternative indépendante, proche du terrain et focalisée uniquement sur les intérêts des salariés de LCH. Nous proposons des actions concrètes, mesurables et transparentes.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Qu’est-ce qui différencie RPO des autres listes ?</h4>
+      <p>Notre indépendance nous permet de prendre des décisions sans pression politique ni concessions extérieures. Nous privilégions la transparence, la présence sur le terrain et la sécurité, en représentant tous les salariés, y compris ceux des bureaux.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Comment puis-je proposer une idée ou un problème ?</h4>
+      <p>Vous pourrez nous contacter via les permanences, les visites d'équipe, ou un canal anonyme dédié. Chaque signalement reçoit un suivi.</p>
+    </div>
+  </section>
+
+  <section id="candidats">
+    <h3>Candidats</h3>
+    <div class="candidats">
+      <div class="card">
+        <img src="nuno.jpg" alt="Carvalho Da Luz Nuno">
+        <h4>Carvalho Da Luz Nuno</h4>
+        <p>+20 ans d'expérience • Export Team<br>Expert terrain, formateur et soutien majeur des équipes depuis plus de deux décennies.
+        <strong>Passionné par le travail et les gens, Nuno croit que chaque employé mérite d’être entendu.</strong></p>
+      </div>
+
+      <div class="card">
+        <img src="https://via.placeholder.com/300x220?text=Cyril+Houdin" alt="Houdin Cyril">
+        <h4>Houdin Cyril</h4>
+        <p>+20 ans d'expérience • Export Team<br>Référent technique, spécialiste des procédures et de la sécurité, reconnu pour sa capacité d'organisation.
+        <strong>Passionné par le travail et les équipes, Cyril croit que chaque salarié doit être soutenu et écouté.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // FAQ accordéon complet
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+        faqItems.forEach(i => { if(i !== item) i.classList.remove('active'); });
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
